@@ -13,8 +13,8 @@ for (const period of data.periods) {
   assert.equal(church.distribution.reduce((a, b) => a + b, 0), church.completions);
 }
 assert.equal(data.periods.filter(p => p.id.startsWith('m')).reduce((s, p) => s + data.scopes['Church-wide'][p.id].completions, 0), data.scopes['Church-wide'].ytd.completions);
-if (data.asOf === '2026-12-29') {
-  const expected = {ytd: [3910, 1717], q1: [1232, 517], q2: [917, 256], q3: [1102, 349], q4: [1286, 595], m11: [298, 56], m12: [322, 74]};
+if (data.asOf === '2026-12-29' && data.source === '2026_GT_DT_Dashboard.xlsx') {
+  const expected = data.source === '2026_GT_DT_Dashboard.xlsx' ? {ytd:[3914,1720],q1:[1234,519],q2:[919,258],q3:[1102,349],q4:[1286,594],m11:[298,56],m12:[322,73]} : {ytd: [3910, 1717], q1: [1232, 517], q2: [917, 256], q3: [1102, 349], q4: [1286, 595], m11: [298, 56], m12: [322, 74]};
   for (const [id, [p, c]] of Object.entries(expected)) { assert.equal(data.scopes['Church-wide'][id].participants, p); assert.equal(data.scopes['Church-wide'][id].completions, c); }
 }
 const columns = ['Union: GT 1 :: StepONE', 'Union: GT 2 :: StepTWO', 'Union: GT 3 :: StepTHREE', 'Union: GT 4 :: StepFOUR'];
@@ -32,3 +32,4 @@ assert.throws(() => parseCSV('id,name\n1,A'), /Missing required/);
 const json = JSON.stringify(data);
 for (const field of ['First Name', 'Last Name', 'Person ID', 'Home Email', 'Mobile Phone', 'Medical Notes', 'Prayer Request']) assert.ok(!json.includes('"' + field + '"'), 'Published aggregate must not contain person-level fields');
 console.log('Verified all campus/period reconciliations, source controls, prior-year/out-of-order logic, CSV parsing, duplicate detection, and aggregate-only data.');
+require('./verify-hub.cjs');

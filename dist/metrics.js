@@ -36,23 +36,26 @@
     return value;
   }
   function median(a) { if (!a.length) return null; a.sort((x, y) => x - y); const m = Math.floor(a.length / 2); return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; }
-  function aggregate(rows, asOf) {
+  function aggregate(rows, asOf, options = {}) {
     const end = date(asOf); if (end === null) throw new Error('Choose a report date.');
     const year = new Date(end).getUTCFullYear(), start = Date.UTC(year, 0, 1);
-    const ids = new Set(); let futureDates = 0, suspectDates = 0, excludedCompletions = 0;
+    const validFrom = options.validFrom ? date(options.validFrom) : null;
+    const ids = new Set(); let futureDates = 0, suspectDates = 0, excludedCompletions = 0, excludedHistoricalDates = 0;
     const people = rows.map(r => {
       const id = String(r['Person ID'] || '').trim();
       if (!id) throw new Error('A participant is missing a Person ID.');
       if (ids.has(id)) throw new Error('Duplicate Person IDs found. Deduplicate the source before importing.');
       ids.add(id);
-      const campus = String(r['Campus Name'] || r.Campus || '').trim() || 'Unassigned';
-      const dates = STEP_COLUMNS.map(k => date(r[k]));
+      const campus = (String(r['Campus Name'] || r.Campus || '').trim() || 'Unassigned').replace('North Meck Location - Charlotte', 'North Charlotte Location - Charlotte');
+      let dates = STEP_COLUMNS.map(k => date(r[k]));
       futureDates += dates.filter(d => d !== null && d > end).length;
       suspectDates += dates.filter(d => d !== null && d < Date.UTC(2020, 0, 1)).length;
       const held = /flowers/i.test(campus) && dates.includes(Date.UTC(2001, 11, 18));
       const last = dates.every(d => d !== null) ? Math.max(...dates) : null;
       if (held && last >= start && last <= end) excludedCompletions++;
-      return {campus, dates, last, held};
+      if (validFrom !== null) { excludedHistoricalDates += dates.filter(d => d !== null && d < validFrom).length; dates = dates.map(d => d !== null && d < validFrom ? null : d); }
+      const validLast = dates.every(d => d !== null) ? Math.max(...dates) : null;
+      return {campus, dates, last: validLast, held};
     });
     const periods = [{id: 'ytd', label: year + ' YTD', start, end}];
     for (let q = 1; q <= 4; q++) if (Date.UTC(year, (q - 1) * 3, 1) <= end) periods.push({id: 'q' + q, label: 'Q' + q + ' ' + year, start: Date.UTC(year, (q - 1) * 3, 1), end: Math.min(end, Date.UTC(year, q * 3, 1) - DAY)});
@@ -85,7 +88,7 @@
         };
       }
     }
-    return {year, asOf, recordCount: ids.size, campuses, periods: periods.map(p => ({id: p.id, label: p.label, start: new Date(p.start).toISOString().slice(0, 10), end: new Date(p.end).toISOString().slice(0, 10)})), scopes, quality: {futureDates, suspectDates, excludedCompletions}};
+    return {year, asOf, validFrom: options.validFrom || null, recordCount: ids.size, campuses, periods: periods.map(p => ({id: p.id, label: p.label, start: new Date(p.start).toISOString().slice(0, 10), end: new Date(p.end).toISOString().slice(0, 10)})), scopes, quality: {futureDates, suspectDates, excludedCompletions, excludedHistoricalDates}};
   }
   const api = {parseCSV, aggregate};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

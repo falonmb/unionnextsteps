@@ -1,4 +1,4 @@
-name: Deploy Growth Track dashboard
+name: Deploy Union Next Steps hub
 on:
   push:
     branches: [main]

@@ -1,14 +1,12 @@
 const fs = require('node:fs');
 const path = require('node:path');
-const root = path.join(__dirname, '..');
-let html = fs.readFileSync(path.join(root, 'dist/index.html'), 'utf8');
-html = html.replace('<link rel="stylesheet" href="styles.css">', '<style>' + fs.readFileSync(path.join(root, 'dist/styles.css'), 'utf8') + '</style>');
-for (const name of ['metrics.js', 'data.js', 'app.js']) {
-  const js = fs.readFileSync(path.join(root, 'dist', name), 'utf8').replace(/<\/script/gi, '<\\/script');
-  html = html.replace('<script src="' + name + '"></script>', () => '<script>' + js + '</script>');
-}
-const output = process.argv[2];
-if (!output) throw new Error('Pass the destination HTML path.');
+const root = path.join(__dirname, '..', 'dist');
+const [output, page = 'index.html'] = process.argv.slice(2);
+if (!output) throw new Error('Pass the destination HTML path and optional page name.');
+if (!['index.html', 'growth-track.html'].includes(page)) throw new Error('Choose index.html or growth-track.html.');
+let html = fs.readFileSync(path.join(root, page), 'utf8');
+html = html.replace(/<link rel="stylesheet" href="([\w.-]+\.css)">/g, (_, name) => '<style>' + fs.readFileSync(path.join(root, name), 'utf8') + '</style>');
+html = html.replace(/<script src="([\w.-]+\.js)"><\/script>/g, (_, name) => '<script>' + fs.readFileSync(path.join(root, name), 'utf8').replace(/<\/script/gi, '<\\/script') + '</script>');
 fs.mkdirSync(path.dirname(output), {recursive: true});
 fs.writeFileSync(output, html);
 console.log('Saved the self-contained dashboard.');

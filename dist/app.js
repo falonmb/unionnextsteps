@@ -87,7 +87,8 @@
     $('time-average').textContent = n(m.averageDays);
     barRows(['<30 days', '30–60', '61–90', '91–180', '181+'], m.distribution, 'time-chart');
     barRows(['Step 1', 'Step 2', 'Step 3', 'Step 4'], m.missing, 'missing-chart');
-    $('quality-summary').textContent = `Source check: ${n(data.recordCount)} unique Person IDs. ${n(data.quality.futureDates)} step dates after the report cutoff are excluded from activity. ${n(data.quality.suspectDates)} dates are before 2020 and warrant review. ${n(data.quality.excludedCompletions)} known Flowers completion record is held pending date correction. Participant and completion counts use the same source export.`;
+    $('quality-summary').textContent = `Source check: ${n(data.recordCount)} unique Person IDs. ${n(data.quality.futureDates)} dates after the report cutoff are excluded from activity. ${data.validFrom ? n(data.quality.excludedHistoricalDates)+' dates before '+data.validFrom+' are excluded under the workbook source rule.' : n(data.quality.suspectDates)+' dates before 2020 warrant review.'} ${n(data.quality.excludedCompletions)} known Flowers completion record is held pending date correction. ${data.sourceBasis || ''}`;
+    if ($('gt-source-alert')) { $('gt-source-alert').hidden = !data.quality.summaryConflict; $('gt-source-alert').textContent = data.quality.summaryConflict || ''; }
     document.querySelectorAll('.view').forEach(el => el.hidden = el.id !== 'view-' + currentView);
     document.querySelectorAll('.nav-item').forEach(el => { const active = el.dataset.view === currentView; el.classList.toggle('active', active); if (active) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current'); });
   }
@@ -111,7 +112,7 @@
       if (!file) { $('import-error').textContent = 'Choose a participant CSV first.'; return; }
       $('import-button').disabled = true;
       try {
-        const next = GTMetrics.aggregate(GTMetrics.parseCSV(await file.text()), $('asof-input').value);
+        const next = GTMetrics.aggregate(GTMetrics.parseCSV(await file.text()), $('asof-input').value, {validFrom:data.validFrom});
         data = next; mountFilters(); render(); $('update-dialog').close(); $('status').textContent = 'Dashboard refreshed for this session. Commit a refreshed aggregate data file to update the published version.';
       } catch (error) { $('import-error').textContent = error.message; }
       finally { $('import-button').disabled = false; }
