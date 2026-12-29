@@ -1,0 +1,1 @@
+{"name":"union-growth-track-dashboard","version":"1.0.0","private":true,"description":"Union Church Growth Track reporting dashboard","scripts":{"test":"node scripts/verify.cjs"}}
