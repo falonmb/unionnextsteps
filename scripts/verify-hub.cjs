@@ -13,14 +13,19 @@ for(const source of [d.baptisms,d.weekend])for(const row of source.sundays)for(c
  const whole=row.scopes['Church-wide']?.[metric];if(typeof whole!=='number')continue;
  assert.equal(M.sum(Object.entries(row.scopes).filter(([c])=>c!=='Church-wide').map(([,s])=>s[metric])),whole,source.source+' '+row.date+' '+metric);
 }
-assert.equal(d.baptisms.source,'2026 weekend metrics.xlsx');
+assert.equal(d.baptisms.source,'2026 weekend metrics(1).xlsx');
 assert.equal(d.sunday,undefined,'Remove superseded Sunday summary dataset');
-assert.equal(M.sunday(d,'baptisms','Church-wide','ytd').value,410);
-for(const [campus,value] of Object.entries({'BWI':185,'Baltimore County':24,'North Charlotte':66,'Columbia':44,'Flowers':26,'Silver Spring':27,'Mint Hill':19,'Falls Church':19}))assert.equal(M.sunday(d,'baptisms',campus,'ytd').value,value);
-assert.deepEqual(Array.from({length:12},(_,i)=>M.sunday(d,'baptisms','Church-wide','m'+(i+1)).value),[188,100,122,0,0,0,0,0,0,0,0,0]);
-assert.equal(M.sunday(d,'baptisms','BWI','m12').value,null,'Blank campus month remains unreported');
+assert.equal(M.sunday(d,'baptisms','Church-wide','ytd').value,1594);
+for(const [campus,value] of Object.entries({'BWI':659,'Baltimore County':96,'North Charlotte':320,'Columbia':186,'Flowers':125,'Silver Spring':78,'Mint Hill':73,'Falls Church':57}))assert.equal(M.sunday(d,'baptisms',campus,'ytd').value,value);
+assert.deepEqual(Array.from({length:12},(_,i)=>M.sunday(d,'baptisms','Church-wide','m'+(i+1)).value),[188,100,121,207,122,142,106,106,212,111,80,99]);
+assert.equal(M.sunday(d,'baptisms','Columbia','m12').value,null,'Blank campus month remains unreported');
+assert.equal(d.baptisms.ytdControl.total,1594);
+assert.equal(d.baptisms.sundays.length,12);
+assert.equal(new Set(d.baptisms.sundays.map(r=>r.date.slice(0,7))).size,12);
+for(const [c,v] of Object.entries(d.baptisms.ytdControl.campuses)){assert.equal(M.sunday(d,'baptisms',c,'ytd').value,v);assert.equal(M.sum(Array.from({length:12},(_,i)=>M.sunday(d,'baptisms',c,'m'+(i+1)).value)),v);}
 assert.equal(d.baptisms.sundays.find(r=>r.date==='2026-08-23')?.scopes['Mint Hill'],undefined,'Source formula errors remain unreported');
-assert.equal(M.sunday(d,'baptisms','Church-wide','m12').value,0,'Retain explicit recorded zeros without filling blank campus cells');
+assert.equal(M.sunday(d,'baptisms','Church-wide','m12').value,99);
+assert.equal(M.sunday(d,'baptisms','Flowers','m7').value,0,'Retain explicit recorded zeros on baptism Sundays');
 assert.equal(M.sunday(d,'visitors','Church-wide','ytd').value,2228);
 assert.equal(M.sunday(d,'believers','Church-wide','ytd').value,2882);
 assert.equal(M.sum(d.weeklyGT.sundays.map(r=>r.visits)),7987);
