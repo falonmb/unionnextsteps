@@ -9,12 +9,18 @@ for(let m=1;m<=12;m++){
  const rows=d.dreamTeam.monthly.filter(r=>r.month===m),church=rows.find(r=>r.campus==='Church-wide');
  if(church)assert.equal(M.sum(rows.filter(r=>r.campus!=='Church-wide').map(r=>r.added)),church.added);
 }
-for(const source of [d.sunday,d.weekend])for(const row of source.sundays)for(const metric of ['guests','salvations','baptisms']){
+for(const source of [d.baptisms,d.weekend])for(const row of source.sundays)for(const metric of ['guests','salvations','baptisms']){
  const whole=row.scopes['Church-wide']?.[metric];if(typeof whole!=='number')continue;
  assert.equal(M.sum(Object.entries(row.scopes).filter(([c])=>c!=='Church-wide').map(([,s])=>s[metric])),whole,source.source+' '+row.date+' '+metric);
 }
-assert.equal(M.sunday(d,'baptisms','Church-wide','ytd').value,1533);
-assert.equal(M.sunday(d,'baptisms','Church-wide','m12').value,null,'Unreported December baptisms remain missing');
+assert.equal(d.baptisms.source,'2026 weekend metrics.xlsx');
+assert.equal(d.sunday,undefined,'Remove superseded Sunday summary dataset');
+assert.equal(M.sunday(d,'baptisms','Church-wide','ytd').value,410);
+for(const [campus,value] of Object.entries({'BWI':185,'Baltimore County':24,'North Charlotte':66,'Columbia':44,'Flowers':26,'Silver Spring':27,'Mint Hill':19,'Falls Church':19}))assert.equal(M.sunday(d,'baptisms',campus,'ytd').value,value);
+assert.deepEqual(Array.from({length:12},(_,i)=>M.sunday(d,'baptisms','Church-wide','m'+(i+1)).value),[188,100,122,0,0,0,0,0,0,0,0,0]);
+assert.equal(M.sunday(d,'baptisms','BWI','m12').value,null,'Blank campus month remains unreported');
+assert.equal(d.baptisms.sundays.find(r=>r.date==='2026-08-23')?.scopes['Mint Hill'],undefined,'Source formula errors remain unreported');
+assert.equal(M.sunday(d,'baptisms','Church-wide','m12').value,0,'Retain explicit recorded zeros without filling blank campus cells');
 assert.equal(M.sunday(d,'visitors','Church-wide','ytd').value,2228);
 assert.equal(M.sunday(d,'believers','Church-wide','ytd').value,2882);
 assert.equal(M.sum(d.weeklyGT.sundays.map(r=>r.visits)),7987);

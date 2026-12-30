@@ -20,7 +20,7 @@ Open http://localhost:8000. No installation is required. Tests reconcile campus 
 | Growth Track | `2026_GT_DT_Dashboard.xlsx`, reconciled Raw Data and detailed reporting tabs | Through Dec 29, 2026: 3,914 unique participants and 1,720 completions. The cover GT Summary retains older 3,910 / 1,717 totals. |
 | Dream Team | Same workbook, top Dream Team Conversion table | Exact supplied monthly and YTD values. Month alignment intentionally runs one month behind. YTD 1,164 is retained separately and is not replaced by the sum of visible months. |
 | First-Time Visitors / New Believers | `2026 weekend metrics.xlsx`, dated campus summary Totals rows | Recorded counts, with partial and uneven campus coverage. Not a deduped annual guest or believer cohort. Cached YTD cover cards are not used. |
-| Baptisms | `Sunday Metrics Summary 2026.xlsx` | 1,533 across 11 dated events, Jan–Nov; summary sheets through Dec 6. December is unreported. This source is broader than the supplied weekend workbook's Jan–Mar baptism entries. |
+| Baptisms | `2026 weekend metrics.xlsx`, dated campus summary Totals rows | 410 recorded baptisms: January 188, February 100, March 122. Numeric baptism entries through Dec 6. Later months contain zeros or blanks; not a verified complete annual count. Explicit zeros are retained, blanks and formula errors are unreported. Mint Hill Aug 23 has a source formula error. |
 | Weekly GT attendance | `2026 Growth Track Reporting.xlsx` | 7,987 visits across 47 Sundays with reported visits; source dates through Dec 27. Repeat attendance counts each time. |
 | Member Lifecycle | `Union_Q1_2026_Report.pdf` | First-time guest cohorts with outcomes through Dec 17 and scheduling exports through Dec 21. Campus and timing detail are Q1 only. |
 

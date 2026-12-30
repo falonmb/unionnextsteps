@@ -3,7 +3,7 @@
  const sum=values=>{const v=values.filter(x=>typeof x==='number'&&Number.isFinite(x));return v.length?v.reduce((a,b)=>a+b,0):null;};
  const monthsFor=p=>p==='ytd'?Array.from({length:12},(_,i)=>i+1):p.startsWith('q')?Array.from({length:3},(_,i)=>(+p.slice(1)-1)*3+i+1):[+p.slice(1)];
  function sunday(data,area,campus,period){
-  const source=data.overrides?.[area]||(area==='baptisms'?data.sunday:data.weekend),metric=area==='baptisms'?'baptisms':area==='visitors'?'guests':'salvations',months=monthsFor(period);
+  const source=data.overrides?.[area]||(area==='baptisms'?data.baptisms:data.weekend),metric=area==='baptisms'?'baptisms':area==='visitors'?'guests':'salvations',months=monthsFor(period);
   const records=source.sundays.filter(r=>months.includes(+r.date.slice(5,7))),reported=records.filter(r=>typeof r.scopes[campus]?.[metric]==='number');
   return {value:sum(reported.map(r=>r.scopes[campus][metric])),reports:reported.length,dates:reported.map(r=>r.date),metric,source,recordedSundays:records.length,lastDate:reported.length?reported[reported.length-1].date:null};
  }
