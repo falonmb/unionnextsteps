@@ -4,7 +4,7 @@
   let currentView = 'overview';
   const $ = id => document.getElementById(id);
   const n = value => value === null || value === undefined ? '—' : new Intl.NumberFormat('en-US', {maximumFractionDigits: 1}).format(value);
-  const pct = value => value === null || value === undefined ? '—' : (100 * value).toFixed(1) + '%';
+  const pct = window.ReportFormat.percentCeil;
   const esc = text => String(text).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const shortName = name => ({'BWI Location': 'BWI', 'Baltimore County Campus': 'Baltimore County', 'Columbia Campus': 'Columbia', 'Falls Church Campus': 'Falls Church', 'Flowers Campus': 'Flowers', 'Mint Hill Campus - Charlotte': 'Mint Hill', 'North Charlotte Location - Charlotte': 'North Charlotte', 'North Meck Location - Charlotte': 'North Meck', 'Silver Spring Campus': 'Silver Spring'}[name] || name);
   const readableDate = (d, options = {}) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC', ...options});

@@ -19,7 +19,7 @@ Open http://localhost:8000. No installation is required. Tests reconcile campus 
 | --- | --- | --- |
 | Growth Track | `2026_GT_DT_Dashboard.xlsx`, reconciled Raw Data and detailed reporting tabs | Through Dec 29, 2026: 3,914 unique participants and 1,720 completions. The cover GT Summary retains older 3,910 / 1,717 totals. |
 | Dream Team | Same workbook, top Dream Team Conversion table | Exact supplied monthly and YTD values. Month alignment intentionally runs one month behind. YTD 1,164 is retained separately and is not replaced by the sum of visible months. |
-| First-Time Visitors / New Believers | `2026 weekend metrics.xlsx`, dated campus summary Totals rows | Recorded counts, with partial and uneven campus coverage. Not a deduped annual guest or believer cohort. Cached YTD cover cards are not used. |
+| First-Time Visitors / New Believers | `2026 weekend metrics(1).xlsx`, dated campus summary Totals rows | 2026 EOY through Dec 27: 4,937 recorded first-time visits and 4,902 salvation decisions, including dated special services and the final Sunday. Not deduped people. YTD footer cards omit some final services; the visitor footer 4,880 also differs from campus YTD cells totaling 4,886. |
 | Baptisms | `2026 weekend metrics(1).xlsx`, Baptism row beneath Totals, plus user-confirmed corrections | Corrected 2026 total 1,606: original workbook YTD 1,594 plus Silver Spring November 3 and Columbia December 9, confirmed Dec 30. Silver Spring YTD 81; Columbia YTD 195. Church-wide November 83 and December 108. Original source controls are retained separately from corrections. North Charlotte uses concordsummary2. |
 | Weekly GT attendance | `2026 Growth Track Reporting.xlsx` | 7,987 visits across 47 Sundays with reported visits; source dates through Dec 27. Repeat attendance counts each time. |
 | Member Lifecycle | `Union_Q1_2026_Report.pdf` | First-time guest cohorts with outcomes through Dec 17 and scheduling exports through Dec 21. Campus and timing detail are Q1 only. |
@@ -29,6 +29,8 @@ Growth Track participants have any valid step in the selected period. Completers
 Dream Team operational comparisons are preserved from the workbook. Quarter views combine reporting months; additions may include people on multiple teams or in multiple months. Missing months remain unreported.
 
 Weekend counts use actual dated cells, including dated special-service columns. The dashboard shows campus source coverage; populated columns do not certify complete ministry reporting. New-believer counts represent recorded salvation decisions. Follow-up completion is not linked. Lifecycle Groups list matches do not confirm attendance; scheduled serving does not confirm first service. Later guest cohorts have shorter follow-up, with eligible 90-day outcomes shown separately.
+
+Displayed percentages are rounded upward to whole numbers, including CSV summary percentages. Underlying ratios retain full precision. Growth Track visit figures and source are preserved unchanged as requested. Growth Track unique step counts, Dream Team additions (with their intentional lag), and lifecycle outcomes retain their existing source dates; weekend attendance data cannot establish these person-level measures.
 
 ## Update data
 

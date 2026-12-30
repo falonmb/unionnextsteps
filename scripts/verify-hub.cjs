@@ -28,9 +28,15 @@ for(const [c,v] of Object.entries(d.baptisms.ytdControl.campuses)){const correct
 assert.equal(d.baptisms.sundays.find(r=>r.date==='2026-08-23')?.scopes['Mint Hill'],undefined,'Source formula errors remain unreported');
 assert.equal(M.sunday(d,'baptisms','Church-wide','m12').value,108);
 assert.equal(M.sunday(d,'baptisms','Flowers','m7').value,0,'Retain explicit recorded zeros on baptism Sundays');
-assert.equal(M.sunday(d,'visitors','Church-wide','ytd').value,2228);
-assert.equal(M.sunday(d,'believers','Church-wide','ytd').value,2882);
+assert.equal(M.sunday(d,'visitors','Church-wide','ytd').value,4937);
+assert.equal(M.sunday(d,'believers','Church-wide','ytd').value,4902);
 assert.equal(M.sum(d.weeklyGT.sundays.map(r=>r.visits)),7987);
+assert.equal(d.weeklyGT.source,'2026 Growth Track Reporting.xlsx','Preserve GT visit source');
+assert.equal(d.weekend.source,'2026 weekend metrics(1).xlsx');
+for(const [c,guests,salvations] of [['BWI',1472,1465],['Baltimore County',377,306],['North Charlotte',1196,1272],['Columbia',513,576],['Flowers',242,261],['Silver Spring',234,164],['Mint Hill',222,180],['Falls Church',264,207],['Online Community',417,471]]){assert.equal(M.sunday(d,'visitors',c,'ytd').value,guests);assert.equal(M.sunday(d,'believers',c,'ytd').value,salvations);}
+for(const area of ['visitors','believers']){const whole=M.sunday(d,area,'Church-wide','ytd').value;assert.equal(M.sum(Array.from({length:12},(_,i)=>M.sunday(d,area,'Church-wide','m'+(i+1)).value)),whole);assert.equal(M.sum([...new Set(d.weekend.sundays.flatMap(r=>Object.keys(r.scopes)).filter(c=>c!=='Church-wide'))].map(c=>M.sunday(d,area,c,'ytd').value)),whole);}
+const F=require('../dist/report-format.js');
+for(const [input,output] of [[null,'—'],[0,'0%'],[.07,'7%'],[.29,'29%'],[.297,'30%'],[.439448,'44%'],[.015,'2%'],[1,'100%']])assert.equal(F.percentCeil(input),output);
 const q1=M.lifecycle(d,'Church-wide','q1');for(const k of ['guests','starts','completions','groupsList','scheduled'])assert.equal(M.sum(d.lifecycle.q1campuses.map(r=>r[k])),q1[k]);
 assert.equal(q1.guests,963);assert.equal(q1.starts,149);assert.equal(q1.completions,73);
 assert.equal(M.lifecycle(d,'Church-wide','q4').completed90,null);
